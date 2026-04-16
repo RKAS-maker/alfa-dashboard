@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.html
+!template.html
+*.xlsx
+create_sample.py
+debug_cols.py

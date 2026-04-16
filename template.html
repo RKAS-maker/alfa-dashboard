@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ALFA Dashboard - {{SITE}}</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f172a;color:#e2e8f0;padding:16px;font-size:13px}
+.hdr{text-align:center;padding:16px 0;border-bottom:2px solid #1e293b;margin-bottom:24px}
+.hdr h1{font-size:24px;color:#f8fafc}.hdr .sub{color:#94a3b8;margin-top:4px;font-size:13px}
+.kpi-row{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:24px}
+.kpi{background:#1e293b;border-radius:10px;padding:14px 8px;text-align:center;border:1px solid #334155}
+.kpi .v{font-size:24px;font-weight:700;color:#f8fafc}.kpi .l{font-size:11px;color:#94a3b8;margin-top:3px}
+.kpi .t{font-size:10px;margin-top:4px}
+.sec{background:#1e293b;border-radius:10px;padding:20px;margin-bottom:20px;border:1px solid #334155}
+.sec h2{font-size:15px;color:#f8fafc;margin-bottom:12px;border-bottom:1px solid #334155;padding-bottom:8px}
+.cc{position:relative;height:280px;margin:10px 0}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:#334155;color:#f8fafc;padding:8px 10px;text-align:left;font-weight:600}
+td{padding:6px 10px;border-bottom:1px solid #334155}tr:hover{background:#334155}
+.b{display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600}
+.bg{background:#166534;color:#86efac}.by{background:#854d0e;color:#fde047}.br{background:#991b1b;color:#fca5a5}
+.ins-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.ins{background:#1e293b;border-radius:10px;padding:14px;border:1px solid #334155;max-height:180px;overflow-y:auto}
+.ins.good{border-color:#166534}.ins.bad{border-color:#991b1b}
+.ins h3{font-size:13px;margin-bottom:8px}
+.ins ul{list-style:none;padding:0}.ins li{padding:4px 0;font-size:12px;color:#cbd5e1}
+.ct th,.ct td{text-align:center}
+.ft{text-align:center;color:#64748b;font-size:11px;padding:16px 0}
+.lowlight{background:#1e293b;border:1px solid #991b1b;border-radius:10px;padding:20px;margin-bottom:20px}
+.lowlight h2{font-size:15px;color:#fca5a5;margin-bottom:12px;border-bottom:1px solid #991b1b;padding-bottom:8px}
+@media(max-width:900px){.kpi-row{grid-template-columns:repeat(4,1fr)}.r2,.ins-row{grid-template-columns:1fr}}
+</style></head><body>
+<div class="hdr"><h1>ALFA Performance Dashboard</h1>
+<div class="sub">{{SUBTITLE}}</div></div>
+{{KPI_SECTION}}
+{{INSIGHTS_SECTION}}
+<div class="r2">
+<div class="sec"><h2>Status Distribution Trend</h2><div class="cc"><canvas id="c1"></canvas></div></div>
+<div class="sec"><h2>Activity Rate &amp; SNP Rate</h2><div class="cc"><canvas id="c2"></canvas></div></div>
+</div>
+{{COMPARISON_TABLE}}
+{{AGENCY_TABLE}}
+{{DETAIL_TABLE}}
+{{PU_EXITS}}
+{{DEPT_TABLE}}
+{{DEPLETION_TABLE}}
+<div class="sec"><h2>Agency Power User % Trend</h2><div class="cc"><canvas id="c3"></canvas></div></div>
+<div class="ft">{{FOOTER}}</div>
+<script>
+{{CHARTS_JS}}
+</script></body></html>
